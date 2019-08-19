@@ -23,5 +23,14 @@ if `_notificationPendingCycleCount` equals to `6`, reset `_notificationPendingCy
 
 **IF** isNotificationPending is **FALSE**
 
+reset `_notificationPendingCycleCount` to `0`
+
 set the pill image resource to `widget_button_dark` if DND is on, `widget_button`(the default copper) if off
+
+if the latest value of DND is different from the previous one, play the notification sound and save the latest value.
+
+**IF** any error is caught
+set the pill image resource to `widget_button_dark` if DND is on, `widget_button`(the default copper) if off according to the previous value of DND
+
+The notification sound will only be played when pill is visible.
 
